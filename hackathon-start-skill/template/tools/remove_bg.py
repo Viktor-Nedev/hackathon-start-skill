@@ -109,7 +109,7 @@ def trim(img, pad):
 def cut(src, key="auto", no_key=False, no_trim=False, max_px=1600, tolerance=40, softness=60,
         hue_tol=18, hue_soft=16, feather=0.6, edge=2, pad=4):
     """Key out the backdrop of a PIL image. Returns (RGBA image, key colour or None).
-    Reused by generate_images.py."""
+    Reused by art.py."""
     src = src.convert("RGBA")
     used_key = None
     if no_key:

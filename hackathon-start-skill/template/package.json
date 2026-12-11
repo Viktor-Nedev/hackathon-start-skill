@@ -1,5 +1,5 @@
 {
-  "name": "immersive-world-site",
+  "name": "hackathon-site",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "art": "python3 tools/generate_images.py art.json",
-    "art:dry": "python3 tools/generate_images.py art.json --dry-run"
+    "art:prompts": "python3 tools/art.py prompts art.json",
+    "art:install": "python3 tools/art.py install art.json"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

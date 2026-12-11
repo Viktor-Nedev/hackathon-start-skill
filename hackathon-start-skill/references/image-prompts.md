@@ -71,26 +71,25 @@ flat even lighting, no perspective, 1024×1024". No chroma needed.
 Text on signs is added in HTML/CSS — never bake text into images (it cannot be translated,
 edited or read by screen readers).
 
-## 6. Automatic generation (default)
+## 6. The art plan and the prompt list
 
-Write the plan into `art.json` (see the template's file for the format). `tools/generate_images.py`
-appends the style anchor, the background rule for the asset's `kind` and the negative prompt by itself,
-so each asset `prompt` only describes the subject. It sends the `style_master` image as a style reference
-with every other request — the strongest consistency tool available.
+Write the plan into `art.json` (see the template's file for the format). `tools/art.py` appends the style
+anchor, the background rule for the asset's `kind` and the negative prompt by itself, so each asset
+`prompt` only describes the subject.
 
 ```bash
-python3 tools/generate_images.py art.json            # generate + check + cut + install
-python3 tools/generate_images.py art.json --only id --force
-python3 tools/generate_images.py --list-models       # what this key can use
+python3 tools/art.py prompts art.json      # → docs/image-prompts.md (table + one prompt per image)
+python3 tools/art.py install art.json      # images in art-raw/<id>.png → checked, cut, installed
+python3 tools/art.py status art.json       # what is still missing
 ```
 
-## 7. Manual delivery (no API key)
+## 7. Delivering the prompts to the user
 
-`python3 tools/generate_images.py art.json --dry-run` prints every final prompt. Give the user the list
-(file name, ratio, where used) with each prompt in its own fenced block, and tell them to save results as
-`art-raw/<id>.png` and run `python3 tools/generate_images.py art.json --process-only`.
+Paste the table (file name, ratio, background, where used) and every prompt in its own fenced block, so
+each one copies in one tap. Tell the user to start with the style master and to use it as a style
+reference for the rest, and to send the images back (any file name — you map them to ids).
 
-## 8. Tool tips (manual generation)
+## 8. Tool tips
 
 - Midjourney: add `--ar 16:9 --style raw --s 100`; reuse a `--sref` (style reference) of the
   first approved image for the rest; use `--seed` for consistency.
