@@ -25,10 +25,12 @@ immersive-world/                 ← самият skill (копира се в п
 │   ├── image-prompts.md         ← как се пишат промптове за изображенията (style anchor, chroma фон)
 │   ├── motion-cookbook.md       ← GSAP / ScrollTrigger / Lenis рецепти
 │   └── quality-checklist.md     ← чеклист „ниво awwwards“
-├── scripts/
-│   └── remove_bg.py             ← маха лилавия/зеления фон, чисти ореола, режe, прави WebP
 └── template/                    ← работещ Vite проект (демо тема „Basecamp“)
     ├── index.html
+    ├── art.json                 ← план на изображенията (промптове, стил, типове)
+    ├── tools/
+    │   ├── generate_images.py   ← генерира с Gemini, проверява, изрязва, вгражда
+    │   └── remove_bg.py         ← маха лилавия/зеления фон, чисти ореола, режe, прави WebP
     ├── src/ (main.js, modules/, styles/)
     ├── public/assets/           ← тук отиват обработените изображения
     └── docs/
@@ -40,7 +42,8 @@ immersive-world/                 ← самият skill (копира се в п
 
 Копирайте папката `immersive-world/` в директорията `skills/` на вашия агент
 (личната папка със skills или `.<agent>/skills/` в конкретен проект). След това е достатъчно да
-поискате например: *„Направи ми сайт за хакатон в стила на tamudatathon.com“*.
+поискате например: *„Направи ми сайт за хакатон в стила на tamudatathon.com“* — агентът
+избира тема, пише текстовете, генерира изображенията и проверява резултата сам.
 
 ## Стартиране на шаблона
 
@@ -51,27 +54,59 @@ npm run dev      # http://localhost:5173
 npm run build    # продукционна версия в dist/
 ```
 
-## Изображенията — промптове и изрязване на фона
+## Изображенията — генерират се автоматично с Gemini
 
-1. Отворете [`immersive-world/template/docs/image-prompts.md`](immersive-world/template/docs/image-prompts.md) —
-   там има таблица с всички нужни изображения (имена, размери, къде се ползват) и готов промпт за всяко.
-2. Генерирайте ги (Midjourney, ChatGPT, Gemini, Ideogram, Flux…). Обектите се генерират върху
-   **плътен лилав фон `#8000FF`** (или **зелен `#00FF00`**, ако самият обект е лилав).
-3. Сложете файловете в `immersive-world/template/art-raw/` и изпълнете:
+Skill-ът сам създава всички изображения през **Gemini API**, проверява ги, маха фона и ги
+вгражда в сайта. Нужна е само еднократна настройка:
+
+1. Отворете **https://aistudio.google.com/apikey** с вашия Google акаунт → **Create API key**.
+   *(Абонаментът за приложението Gemini не дава програмен достъп — нужен е точно този API ключ.
+   Генерирането на изображения през API може да се таксува според цените на Google.)*
+2. Запазете ключа веднъж, за да работи във всеки следващ проект:
+
+   macOS / Linux:
+   ```bash
+   echo 'export GEMINI_API_KEY="ВАШИЯТ_КЛЮЧ"' >> ~/.zshrc
+   ```
+   Windows (PowerShell / cmd):
+   ```bash
+   setx GEMINI_API_KEY "ВАШИЯТ_КЛЮЧ"
+   ```
+   След това отворете нов терминал. (Алтернатива: файл `.env` в проекта с `GEMINI_API_KEY=...` — той е в `.gitignore`.)
+3. Еднократно: `pip install pillow numpy`
+
+Оттам нататък агентът изпълнява сам:
 
 ```bash
-pip install pillow numpy
+npm run art      # = python3 tools/generate_images.py art.json
 ```
+
+Какво става:
+- избира най-добрия модел за изображения, достъпен за ключа (Gemini image / Imagen);
+- генерира първо „стилов еталон“ и го подава като референция към всички останали — целият комплект изглежда като от един художник;
+- проверява всяко изображение (плътен лилав/зелен фон, запълнено дъно на слоевете, обектът не изчезва при изрязване) и при проблем го генерира наново;
+- маха фона, чисти ореола, записва PNG + WebP в `public/assets/` и обновява `manifest.json`;
+- прави `art-raw/_contact-sheet.png` — обзорна снимка, по която агентът преглежда и поправя слабите изображения.
+
+Полезни команди:
 
 ```bash
-cd immersive-world/template
-python3 ../scripts/remove_bg.py art-raw/sky.png --out public/assets/scene --no-key --webp --max 2560 --manifest public/assets/manifest.json
-python3 ../scripts/remove_bg.py art-raw/mountains-far.png art-raw/mountains-mid.png art-raw/hills-near.png art-raw/foreground-camp.png --out public/assets/scene --no-trim --webp --max 2912 --manifest public/assets/manifest.json
-python3 ../scripts/remove_bg.py art-raw/cloud-*.png --out public/assets/props --webp --manifest public/assets/manifest.json
+python3 tools/generate_images.py art.json --only sky,cloud-2 --force   # генерира наново конкретни изображения
+```
+```bash
+python3 tools/generate_images.py art.json --dry-run                   # само показва промптовете
+```
+```bash
+python3 tools/generate_images.py --list-models                        # кои модели позволява ключът
+```
+```bash
+python3 tools/generate_images.py art.json --mock                      # тест без ключ и без разходи
 ```
 
-Скриптът сам открива цвета на фона, прави мек ръб, маха цветния ореол (despill), изрязва празното
-пространство и записва PNG + WebP. Сайтът зарежда само файловете от `manifest.json`.
+**Без ключ:** сайтът работи с векторните заместители, а готовите промптове са в
+[`immersive-world/template/docs/image-prompts.md`](immersive-world/template/docs/image-prompts.md).
+Генерирайте ги ръчно, запазете ги като `art-raw/<id>.png` и изпълнете
+`python3 tools/generate_images.py art.json --process-only`.
 
 ## Техники в шаблона
 

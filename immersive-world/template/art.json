@@ -1,0 +1,55 @@
+{
+  "$comment": "Art plan for tools/generate_images.py. The style anchor, background rule and negative prompt are appended to every prompt automatically. kind: full | layer | cutout | texture. out: folder under public/assets/. The file name is the id.",
+  "model": "auto",
+  "image_size": "2K",
+  "key": "purple",
+  "chroma": { "purple": "#8000FF", "green": "#00FF00" },
+  "style_anchor": "Flat-shaded 2D vector illustration in a warm retro national-park poster style, bold simple shapes, soft painterly gradients inside each shape, subtle paper grain texture, warm golden-hour light coming from the center-left, limited palette of cream #FBF1DC, amber #F5A524, ember orange #E8582C, dusty rose #D39A86, mauve #8E5D63, pine green #3E5B4C, deep forest #1D332B and sky blue #8FC3E0, storybook proportions, crisp clean edges, no outlines, cohesive illustrated game world.",
+  "negative": "No text, no letters, no numbers, no logos, no watermark, no signature, no frame, no border, no photorealism, no people unless asked, no duplicate objects.",
+  "assets": [
+    {
+      "id": "mountains-mid", "kind": "layer", "out": "scene", "aspect": "16:9", "covers": "the lower 40%", "style_master": true,
+      "prompt": "A middle-distance mountain range with three or four bold peaks, two of them with small cream #FBF1DC snow caps, mauve #8E5D63 rock with warm amber rim light on the left-facing slopes and a few soft ridges."
+    },
+    {
+      "id": "sky", "kind": "full", "out": "scene", "aspect": "16:9",
+      "prompt": "A wide panoramic golden-hour sky for a website hero background: smooth vertical gradient from soft sky blue #8FC3E0 at the top through warm peach to glowing amber #F5A524 near the horizon, a large soft glowing sun low in the center, a few faint thin haze streaks. Only sky: no mountains, no clouds, no ground."
+    },
+    {
+      "id": "mountains-far", "kind": "layer", "out": "scene", "aspect": "16:9", "covers": "the lower 45%",
+      "prompt": "A distant mountain range seen from far away, a long silhouette of jagged peaks, hazy dusty rose #D39A86 colour with soft lighter atmospheric haze near the ridgeline, very little detail."
+    },
+    {
+      "id": "hills-near", "kind": "layer", "out": "scene", "aspect": "16:9", "covers": "the lower 30%",
+      "prompt": "Gentle rolling green hills in the near distance with scattered stylized pine trees in small groups on the left and right, pine green #3E5B4C hills with darker #2A4639 trees, soft amber light on the hill tops."
+    },
+    {
+      "id": "foreground-camp", "kind": "layer", "out": "scene", "aspect": "16:9", "covers": "the lower 25%",
+      "prompt": "The foreground of a cozy mountain campsite: a dark forest-green #1D332B meadow, one orange #E8582C A-frame tent slightly left of center and one amber #F5A524 tent slightly right of center, an empty small stone fire ring exactly in the center between them (no logs, no flames: the fire is animated in code), two tall dark pine trees cropped by the left and right edges, a few rocks and tufts of grass, warm firelight on the tents."
+    },
+    {
+      "id": "cloud-1", "kind": "cutout", "out": "props", "aspect": "3:2", "max": 900,
+      "prompt": "A single fluffy stylized cloud, wide and flat with three bumps, warm cream #FBF1DC with a soft peach underside and amber rim light from the left."
+    },
+    {
+      "id": "cloud-2", "kind": "cutout", "out": "props", "aspect": "3:2", "max": 900,
+      "prompt": "A single small round stylized cloud with two bumps, warm cream #FBF1DC with a soft peach underside and amber rim light from the left."
+    },
+    {
+      "id": "cloud-3", "kind": "cutout", "out": "props", "aspect": "3:2", "max": 900,
+      "prompt": "A single long stylized cloud with many small bumps, warm cream #FBF1DC with a soft peach underside and amber rim light from the left."
+    },
+    {
+      "id": "mascot-marmot", "kind": "cutout", "out": "props", "aspect": "2:3",
+      "prompt": "A friendly chubby marmot park-ranger character standing upright and waving with one paw, wearing a small amber #F5A524 bandana and a tiny ranger hat, holding a lantern in the other paw, full body, three-quarter view."
+    },
+    {
+      "id": "paper-texture", "kind": "texture", "out": "textures", "aspect": "1:1",
+      "prompt": "Seamless tileable texture of warm cream #FBF1DC recycled paper with very subtle fibers and soft grain."
+    },
+    {
+      "id": "og-image", "kind": "full", "out": "social", "aspect": "16:9", "max": 1200,
+      "prompt": "A wide cinematic illustration of a cozy mountain campsite at golden hour: layered dusty rose and mauve mountain ranges with snow caps, green hills with pine trees, two glowing tents and a campfire in the foreground, a large warm sun low in a peach and blue sky, fluffy cream clouds, generous empty sky in the upper third for a title."
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 node_modules/
 dist/
 art-raw/
+.env
+.env.*
 .DS_Store
 *.log
 __pycache__/

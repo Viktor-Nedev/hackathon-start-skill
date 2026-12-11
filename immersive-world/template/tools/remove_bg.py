@@ -8,9 +8,9 @@ edge, removes the colored fringe ("spill"), trims empty space, resizes, and writ
 PNG (+ optional WebP). It can also register the files in the site's assets manifest.
 
 Usage:
-  python3 remove_bg.py art-raw/*.png --out public/assets/props --key auto --webp
-  python3 remove_bg.py art-raw/sky.png --out public/assets/scene --no-key --webp --max 2560
-  python3 remove_bg.py raw/*.png --out public/assets/props --webp --manifest public/assets/manifest.json
+  python3 tools/remove_bg.py art-raw/*.png --out public/assets/props --key auto --webp
+  python3 tools/remove_bg.py art-raw/sky.png --out public/assets/scene --no-key --webp --max 2560
+  python3 tools/remove_bg.py raw/*.png --out public/assets/props --webp --manifest public/assets/manifest.json
 
 Requirements: pip install pillow numpy
 """
@@ -106,39 +106,49 @@ def trim(img, pad):
     return img.crop((max(0, l - pad), max(0, t - pad), min(img.width, r + pad), min(img.height, b + pad)))
 
 
-def process(path, args):
-    src = Image.open(path).convert("RGBA")
-    rgb = np.asarray(src, dtype=np.float32)[..., :3]
-    if args.no_key:
+def cut(src, key="auto", no_key=False, no_trim=False, max_px=1600, tolerance=40, softness=60,
+        hue_tol=18, hue_soft=16, feather=0.6, edge=2, pad=4):
+    """Key out the backdrop of a PIL image. Returns (RGBA image, key colour or None).
+    Reused by generate_images.py."""
+    src = src.convert("RGBA")
+    used_key = None
+    if no_key:
         out = src
     else:
-        key = detect_key(rgb) if args.key == "auto" else parse_color(args.key)
-        alpha = chroma_alpha(rgb, key, args.tolerance, args.softness, args.hue_tol, args.hue_soft)
+        rgb = np.asarray(src, dtype=np.float32)[..., :3]
+        used_key = detect_key(rgb) if key == "auto" else parse_color(key)
+        alpha = chroma_alpha(rgb, used_key, tolerance, softness, hue_tol, hue_soft)
         # tiny blur on alpha only = anti-aliased edge without halo
-        a_img = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(args.feather))
+        a_img = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(feather))
         alpha = np.asarray(a_img, dtype=np.float32) / 255
         alpha[alpha < 0.03] = 0
-        clean = despill(rgb, alpha, key, args.edge)
-        rgba = np.dstack([clean, alpha * 255]).astype(np.uint8)
-        out = Image.fromarray(rgba, "RGBA")
-        if not args.no_trim:
-            out = trim(out, args.pad)
-        print(f"  key {'#%02X%02X%02X' % tuple(int(x) for x in key)}", end="")
+        clean = despill(rgb, alpha, used_key, edge)
+        out = Image.fromarray(np.dstack([clean, alpha * 255]).astype(np.uint8), "RGBA")
+        if not no_trim:
+            out = trim(out, pad)
+    if max_px and max(out.size) > max_px:
+        out.thumbnail((max_px, max_px), Image.LANCZOS)
+    return out, used_key
 
-    if args.max and max(out.size) > args.max:
-        out.thumbnail((args.max, args.max), Image.LANCZOS)
 
-    dest_dir = Path(args.out)
+def save_outputs(img, dest_dir, stem, webp=True, quality=86):
+    dest_dir = Path(dest_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
-    stem = Path(path).stem
-    written = []
-    png = dest_dir / f"{stem}.png"
-    out.save(png, optimize=True)
-    written.append(png)
-    if args.webp:
-        webp = dest_dir / f"{stem}.webp"
-        out.save(webp, "WEBP", quality=args.quality, method=6)
-        written.append(webp)
+    written = [dest_dir / f"{stem}.png"]
+    img.save(written[0], optimize=True)
+    if webp:
+        written.append(dest_dir / f"{stem}.webp")
+        img.save(written[1], "WEBP", quality=quality, method=6)
+    return written
+
+
+def process(path, args):
+    out, key = cut(Image.open(path), key=args.key, no_key=args.no_key, no_trim=args.no_trim, max_px=args.max,
+                   tolerance=args.tolerance, softness=args.softness, hue_tol=args.hue_tol, hue_soft=args.hue_soft,
+                   feather=args.feather, edge=args.edge, pad=args.pad)
+    if key is not None:
+        print(f"  key {'#%02X%02X%02X' % tuple(int(x) for x in key)}", end="")
+    written = save_outputs(out, args.out, Path(path).stem, webp=args.webp, quality=args.quality)
     print(f"  → {', '.join(str(w) for w in written)}  {out.size[0]}×{out.size[1]}")
     return written
 

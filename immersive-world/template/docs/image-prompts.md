@@ -1,6 +1,8 @@
 # Image prompts — demo world "Basecamp" (mountain camp at golden hour)
 
-Generate the images below, save them in `art-raw/` with the given file names, then run the
+**Automatic (recommended):** with a Gemini API key set, run `npm run art` — every image below is
+generated from `art.json`, checked, cut out and installed. This file is the manual alternative:
+generate the images yourself, save them in `art-raw/` with the given file names, then run the
 commands in **Processing**. Until an image exists the site shows its drawn SVG fallback, so you can
 add art one file at a time.
 
@@ -25,7 +27,6 @@ add art one file at a time.
 | 07 | `cloud-2.png` | 1:1 | purple | drifting clouds |
 | 08 | `cloud-3.png` | 1:1 | purple | drifting clouds |
 | 09 | `mascot-marmot.png` | 2:3 | purple | optional: FAQ guide character |
-| 10 | `lantern.png` | 2:3 | purple | optional: FAQ icons |
 | 11 | `paper-texture.png` | 1024×1024 | seamless, no key | optional: card texture |
 | 12 | `og-image.png` | 1200×630 | full scene | social preview |
 
@@ -90,13 +91,13 @@ From the template folder (`pip install pillow numpy` once):
 
 ```bash
 # 01 sky — no background removal
-python3 ../scripts/remove_bg.py art-raw/sky.png --out public/assets/scene --no-key --webp --max 2560 --manifest public/assets/manifest.json
+python3 tools/remove_bg.py art-raw/sky.png --out public/assets/scene --no-key --webp --max 2560 --manifest public/assets/manifest.json
 
 # 02–05 scene layers — remove purple but keep the full canvas so the layers stay aligned
-python3 ../scripts/remove_bg.py art-raw/mountains-far.png art-raw/mountains-mid.png art-raw/hills-near.png art-raw/foreground-camp.png --out public/assets/scene --no-trim --webp --max 2912 --manifest public/assets/manifest.json
+python3 tools/remove_bg.py art-raw/mountains-far.png art-raw/mountains-mid.png art-raw/hills-near.png art-raw/foreground-camp.png --out public/assets/scene --no-trim --webp --max 2912 --manifest public/assets/manifest.json
 
 # 06–10 cutouts — remove purple and trim
-python3 ../scripts/remove_bg.py art-raw/cloud-*.png art-raw/mascot-marmot.png art-raw/lantern.png --out public/assets/props --webp --manifest public/assets/manifest.json
+python3 tools/remove_bg.py art-raw/cloud-*.png art-raw/mascot-marmot.png art-raw/lantern.png --out public/assets/props --webp --manifest public/assets/manifest.json
 ```
 
 Then reload the dev server: every image listed in `public/assets/manifest.json` replaces its

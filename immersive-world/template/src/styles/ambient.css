@@ -25,5 +25,6 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes star-pulse { 50% { opacity: .45; } }
 @keyframes needle-tick { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes guide-bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
 @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
 @keyframes lantern-flicker { 0% { opacity: 1; } 47% { opacity: .82; } 50% { opacity: 1; } 83% { opacity: .9; } }

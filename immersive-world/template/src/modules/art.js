@@ -8,6 +8,11 @@ export async function loadArt(base = '/assets/') {
     if (res.ok) files = (await res.json()).files ?? [];
   } catch { /* no manifest → keep fallbacks */ }
   const available = new Set(files);
+  // every texture becomes a CSS variable: textures/paper-texture.webp → --art-paper-texture
+  files.filter((f) => f.startsWith('textures/')).forEach((f) => {
+    const name = f.split('/').pop().replace(/\.\w+$/, '');
+    document.documentElement.style.setProperty(`--art-${name}`, `url("${base}${f}")`);
+  });
   const imgs = [...document.querySelectorAll('img[data-art]')].filter((img) => available.has(img.dataset.art));
 
   return Promise.all(imgs.map((img) => new Promise((resolve) => {

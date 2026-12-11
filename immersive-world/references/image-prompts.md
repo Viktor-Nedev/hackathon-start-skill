@@ -71,23 +71,26 @@ flat even lighting, no perspective, 1024×1024". No chroma needed.
 Text on signs is added in HTML/CSS — never bake text into images (it cannot be translated,
 edited or read by screen readers).
 
-## 6. Delivery format for the user
+## 6. Automatic generation (default)
 
-Produce a table + prompt blocks:
+Write the plan into `art.json` (see the template's file for the format). `tools/generate_images.py`
+appends the style anchor, the background rule for the asset's `kind` and the negative prompt by itself,
+so each asset `prompt` only describes the subject. It sends the `style_master` image as a style reference
+with every other request — the strongest consistency tool available.
 
+```bash
+python3 tools/generate_images.py art.json            # generate + check + cut + install
+python3 tools/generate_images.py art.json --only id --force
+python3 tools/generate_images.py --list-models       # what this key can use
 ```
-| # | File name | Size / ratio | Background | Used in |
-|---|-----------|--------------|------------|---------|
-| 01 | scene-sky.png | 2560×1440 (16:9) | full scene | hero, layer 0 |
-| 02 | scene-mountains-far.png | 2560×1440 | purple above ridge | hero, layer 1 |
-...
-```
 
-Then each prompt in its own fenced block so it can be copied in one click.
-Tell the user: put the generated files in `art-raw/` and run
-`python3 scripts/remove_bg.py art-raw/*.png --out public/assets --key auto --webp`.
+## 7. Manual delivery (no API key)
 
-## 7. Tool tips
+`python3 tools/generate_images.py art.json --dry-run` prints every final prompt. Give the user the list
+(file name, ratio, where used) with each prompt in its own fenced block, and tell them to save results as
+`art-raw/<id>.png` and run `python3 tools/generate_images.py art.json --process-only`.
+
+## 8. Tool tips (manual generation)
 
 - Midjourney: add `--ar 16:9 --style raw --s 100`; reuse a `--sref` (style reference) of the
   first approved image for the rest; use `--seed` for consistency.
