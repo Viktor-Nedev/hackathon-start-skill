@@ -1,0 +1,29 @@
+/* ==========================================================
+   AMBIENT LIFE — small, cheap, endless CSS loops.
+   A "living world" needs 10–30 of these. Only transform/opacity.
+   ========================================================== */
+@keyframes cloud-drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@keyframes birds { from { transform: translate(-10vw, 0); } 50% { transform: translate(55vw, -4vh); } to { transform: translate(120vw, 2vh); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.35) translateY(3px); } }
+@keyframes sun-breathe { 50% { scale: 1.04; filter: brightness(1.06); } }
+@keyframes flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  35% { transform: scale(.94, 1.08) skewX(-3deg); }
+  70% { transform: scale(1.05, .95) skewX(2deg); }
+  100% { transform: scale(.97, 1.04) skewX(-1deg); }
+}
+@keyframes glow { from { opacity: .7; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes ember {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -55vh) scale(.3); }
+}
+@keyframes sign-sway { from { rotate: -2.5deg; } to { rotate: -.5deg; } }
+@keyframes scroll-hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes wobble { 25% { rotate: -5deg; } 50% { rotate: 4deg; } 75% { rotate: -2deg; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes star-pulse { 50% { opacity: .45; } }
+@keyframes needle-tick { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes lantern-flicker { 0% { opacity: 1; } 47% { opacity: .82; } 50% { opacity: 1; } 83% { opacity: .9; } }

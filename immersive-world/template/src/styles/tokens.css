@@ -1,0 +1,48 @@
+/* ==========================================================
+   WORLD TOKENS — change these first when re-theming.
+   Palette rule: 2 darks, 2 mids, 1–2 accents, 1 paper.
+   ========================================================== */
+:root {
+  /* palette */
+  --night: #0f1a2e;
+  --ink: #1d2433;
+  --pine: #1f4d3f;
+  --moss: #4f9a6c;
+  --amber: #f5a524;
+  --ember: #e8582c;
+  --sky: #9fd0ec;
+  --cream: #fbf1dc;
+  --paper: #fff8ea;
+  --wood: #8a5a3b;
+  --wood-dark: #5c3b26;
+
+  /* scene (golden hour sky) */
+  --sky-top: #8fc3e0;
+  --sky-mid: #ffd59e;
+  --sky-low: #f59e6b;
+
+  /* type */
+  --font-display: "Bagel Fat One", "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --fs-hero: clamp(4.5rem, 17vw, 17rem);
+  --fs-h2: clamp(2.4rem, 6vw, 5.6rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.75rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.15rem);
+  --fs-label: 0.8rem;
+
+  /* space & shape */
+  --pad-x: clamp(1.25rem, 5vw, 6rem);
+  --pad-y: clamp(5rem, 12vw, 11rem);
+  --radius: 18px;
+  --radius-lg: 32px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* shadows — warm, never grey */
+  --shadow-1: 0 2px 0 rgba(60, 30, 10, .25), 0 10px 24px -8px rgba(60, 30, 10, .35);
+  --shadow-2: 0 4px 0 rgba(60, 30, 10, .3), 0 30px 60px -20px rgba(40, 20, 10, .5);
+}

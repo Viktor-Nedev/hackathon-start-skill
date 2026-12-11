@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basecamp '27 — Build weekend in the mountains</title>
+  <meta name="description" content="A 36-hour build weekend in the mountains. Demo of the Immersive World template." />
+  <meta name="theme-color" content="#0f1a2e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 L12 10 L17 18 L21 12 L30 28Z' fill='%23f5a524'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <svg class="preloader__peak" viewBox="0 0 240 120" fill="none">
+      <path d="M10 110 L80 30 L110 62 L140 22 L230 110" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" />
+    </svg>
+    <div class="preloader__count"><span data-count>0</span>%</div>
+    <p class="preloader__hint">Packing the backpack…</p>
+  </div>
+
+  <!-- ============ CURSOR + GRAIN ============ -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV (trail signs) ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-magnetic aria-label="Basecamp home">
+      <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 26 L15 6 L21 15 L26 9 L38 26Z" /></svg>
+      <span>Basecamp</span>
+    </a>
+    <nav class="nav__signs" aria-label="Main">
+      <a href="#about" class="sign-chip" style="--chip:var(--moss)" data-magnetic>Trail rules</a>
+      <a href="#schedule" class="sign-chip" style="--chip:var(--amber)" data-magnetic>Schedule</a>
+      <a href="#tracks" class="sign-chip" style="--chip:var(--ember)" data-magnetic>Tracks</a>
+      <a href="#sponsors" class="sign-chip" style="--chip:var(--sky)" data-magnetic>Sponsors</a>
+      <a href="#faq" class="sign-chip" style="--chip:var(--cream)" data-magnetic>FAQ</a>
+    </nav>
+    <a href="#apply" class="btn btn--stamp" data-magnetic data-cursor="Go!">Apply</a>
+    <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <a href="#about">Trail rules</a><a href="#schedule">Schedule</a><a href="#tracks">Tracks</a><a href="#sponsors">Sponsors</a><a href="#faq">FAQ</a><a href="#apply">Apply</a>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO: layered parallax scene ============ -->
+    <section class="hero" id="top">
+      <div class="scene" data-scene>
+        <!-- Layer 0: sky -->
+        <div class="layer layer--sky" data-depth="0">
+          <img class="art" data-art="scene/sky.webp" alt="" />
+          <div class="fallback sky-fallback"><div class="sun"></div></div>
+        </div>
+
+        <!-- Clouds -->
+        <div class="layer layer--clouds" data-depth="0.08">
+          <div class="cloud" style="--top:9%;--w:220px;--dur:95s;--delay:-20s"><img class="art" data-art="props/cloud-1.webp" alt="" /><svg class="fallback" viewBox="0 0 200 70"><use href="#cloud-shape" /></svg></div>
+          <div class="cloud" style="--top:20%;--w:150px;--dur:70s;--delay:-50s"><img class="art" data-art="props/cloud-2.webp" alt="" /><svg class="fallback" viewBox="0 0 200 70"><use href="#cloud-shape" /></svg></div>
+          <div class="cloud" style="--top:6%;--w:300px;--dur:130s;--delay:-90s"><img class="art" data-art="props/cloud-3.webp" alt="" /><svg class="fallback" viewBox="0 0 200 70"><use href="#cloud-shape" /></svg></div>
+          <div class="cloud" style="--top:28%;--w:120px;--dur:60s;--delay:-10s"><img class="art" data-art="props/cloud-1.webp" alt="" /><svg class="fallback" viewBox="0 0 200 70"><use href="#cloud-shape" /></svg></div>
+          <div class="birds" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <!-- Layer 1: far range -->
+        <div class="layer layer--far" style="--ground:#d39a86" data-depth="0.15">
+          <img class="art" data-art="scene/mountains-far.webp" alt="" />
+          <svg class="fallback" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+            <path fill="#d39a86" d="M0 560 L120 470 L230 510 L350 400 L470 480 L580 420 L720 320 L840 440 L960 380 L1080 460 L1200 350 L1330 440 L1450 390 L1600 470 L1600 900 L0 900Z" />
+          </svg>
+        </div>
+
+        <!-- Hero copy sits between far and mid ranges for depth -->
+        <div class="hero__copy" data-depth="0.25">
+          <p class="eyebrow" data-reveal>Nov 14–16, 2027 · Alpine Lodge</p>
+          <h1 class="hero__title" data-split-chars>Basecamp</h1>
+          <p class="hero__sub" data-reveal>36 hours. 300 builders. One mountain.</p>
+        </div>
+
+        <!-- Layer 2: mid range with snow caps -->
+        <div class="layer layer--mid" style="--ground:#8e5d63" data-depth="0.35">
+          <img class="art" data-art="scene/mountains-mid.webp" alt="" />
+          <svg class="fallback" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+            <path fill="#8e5d63" d="M0 640 L160 540 L300 600 L470 470 L620 590 L760 520 L900 610 L1080 480 L1240 590 L1400 520 L1600 600 L1600 900 L0 900Z" />
+            <path fill="#fbf1dc" opacity=".85" d="M470 470 L430 502 L455 498 L472 512 L492 496 L512 503Z M1080 480 L1040 512 L1066 508 L1082 520 L1100 506 L1122 511Z" />
+          </svg>
+        </div>
+
+        <!-- Layer 3: near hills + pines -->
+        <div class="layer layer--near" style="--ground:#3e5b4c" data-depth="0.6">
+          <img class="art" data-art="scene/hills-near.webp" alt="" />
+          <svg class="fallback" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+            <path fill="#3e5b4c" d="M0 720 C200 660 380 700 560 680 C760 655 900 720 1100 690 C1300 660 1450 700 1600 680 L1600 900 L0 900Z" />
+            <g fill="#2a4639">
+              <use href="#pine" x="40" y="560" width="70" height="170" /><use href="#pine" x="110" y="600" width="50" height="120" />
+              <use href="#pine" x="300" y="590" width="60" height="140" /><use href="#pine" x="1180" y="570" width="70" height="160" />
+              <use href="#pine" x="1250" y="610" width="48" height="110" /><use href="#pine" x="1420" y="560" width="80" height="180" />
+              <use href="#pine" x="1500" y="610" width="50" height="120" /><use href="#pine" x="880" y="620" width="44" height="100" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 4: foreground camp -->
+        <div class="layer layer--front" style="--ground:#1d332b" data-depth="1">
+          <img class="art" data-art="scene/foreground-camp.webp" alt="" />
+          <svg class="fallback" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+            <path fill="#1d332b" d="M0 800 C260 770 520 790 800 780 C1080 770 1340 790 1600 775 L1600 900 L0 900Z" />
+            <g fill="#16271f">
+              <use href="#pine" x="-30" y="520" width="140" height="320" /><use href="#pine" x="1460" y="500" width="160" height="340" />
+            </g>
+            <!-- tents -->
+            <path fill="#e8582c" d="M520 800 L600 690 L680 800Z" /><path fill="#b83f1d" d="M600 690 L615 800 L585 800Z" />
+            <path fill="#f5a524" d="M960 805 L1060 670 L1160 805Z" /><path fill="#c47f12" d="M1060 670 L1078 805 L1042 805Z" />
+          </svg>
+          <!-- campfire stays live on top of the foreground art (the art only has the fire ring) -->
+          <svg class="fire" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs><radialGradient id="fireGlow"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75" /><stop offset="1" stop-color="#ff9a3c" stop-opacity="0" /></radialGradient></defs>
+            <ellipse class="fire-glow" cx="810" cy="780" rx="190" ry="90" fill="url(#fireGlow)" />
+            <path class="fire-flame" fill="#e8582c" d="M810 700 C840 740 850 760 832 790 L788 790 C770 760 790 735 810 700Z" />
+            <path class="fire-flame" fill="#f5a524" d="M812 725 C832 752 836 770 824 790 L798 790 C788 770 798 750 812 725Z" />
+            <path class="fire-flame" fill="#fff1b8" d="M811 752 C822 766 823 780 817 790 L805 790 C800 780 803 766 811 752Z" />
+            <rect x="770" y="786" width="84" height="12" rx="6" fill="#5c3b26" transform="rotate(-8 812 792)" />
+            <rect x="770" y="786" width="84" height="12" rx="6" fill="#7a4e31" transform="rotate(9 812 792)" />
+          </svg>
+          <div class="particles" data-particles="18" aria-hidden="true"></div>
+        </div>
+
+        <!-- Wooden countdown sign -->
+        <div class="hero__sign" data-depth="1.1">
+          <div class="wood-sign">
+            <span class="wood-sign__label">Trail opens in</span>
+            <div class="countdown" data-countdown="2027-11-14T09:00:00">
+              <div><b data-d>00</b><small>days</small></div>
+              <div><b data-h>00</b><small>hrs</small></div>
+              <div><b data-m>00</b><small>min</small></div>
+              <div><b data-s>00</b><small>sec</small></div>
+            </div>
+          </div>
+          <span class="wood-sign__post"></span>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll to hike</span><i></i></div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee" data-marquee><div class="marquee__track"><span>Build</span><b>✦</b><span>Explore</span><b>✦</b><span>Ship</span><b>✦</b><span>Sleep in a tent</span><b>✦</b><span>Win stuff</span><b>✦</b></div></div>
+      <div class="marquee marquee--reverse" data-marquee><div class="marquee__track"><span>36 hours</span><b>▲</b><span>300 builders</span><b>▲</b><span>4 trails</span><b>▲</b><span>1 mountain</span><b>▲</b></div></div>
+    </div>
+
+    <!-- ============ ABOUT: trail rules ============ -->
+    <section class="section about" id="about" data-bg="#fbf1dc">
+      <header class="section__head">
+        <p class="eyebrow">01 — Trail rules</p>
+        <h2 class="h2" data-split-lines>A weekend at altitude for people who make things.</h2>
+      </header>
+      <div class="plaques">
+        <article class="plaque" data-tilt data-reveal-card>
+          <span class="plaque__no">I</span><h3>Pack light</h3><p>Bring a laptop and an idea — or just the laptop. We provide food, coffee, mentors and a tent.</p>
+        </article>
+        <article class="plaque" data-tilt data-reveal-card>
+          <span class="plaque__no">II</span><h3>Hike together</h3><p>Teams of up to four. Find yours at the campfire mixer on Friday night.</p>
+        </article>
+        <article class="plaque" data-tilt data-reveal-card>
+          <span class="plaque__no">III</span><h3>Leave no trace</h3><p>Ship something that works. Demos over decks, every time.</p>
+        </article>
+        <article class="plaque" data-tilt data-reveal-card>
+          <span class="plaque__no">IV</span><h3>Reach the summit</h3><p>Present on Sunday to judges and win prizes worth $20,000.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ STATS: trail signs ============ -->
+    <section class="section stats" data-bg="#1f4d3f" data-theme="dark">
+      <div class="signposts">
+        <div class="trail-sign" style="--tilt:-3deg" data-reveal-card><b data-counter="36">0</b><span>hours of building</span></div>
+        <div class="trail-sign trail-sign--left" style="--tilt:2deg" data-reveal-card><b data-counter="300">0</b><span>builders</span></div>
+        <div class="trail-sign" style="--tilt:-1deg" data-reveal-card><b data-counter="20" data-prefix="$" data-suffix="k">0</b><span>in prizes</span></div>
+        <span class="signposts__pole"></span>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE: pinned horizontal trail ============ -->
+    <section class="schedule" id="schedule" data-bg="#f5a524">
+      <div class="schedule__pin">
+        <header class="schedule__head">
+          <p class="eyebrow">02 — Schedule</p>
+          <h2 class="h2">The route</h2>
+        </header>
+        <div class="schedule__track">
+          <svg class="schedule__path" viewBox="0 0 3000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C300 40 500 180 800 110 S1300 30 1600 120 S2200 190 2500 100 S2850 60 3000 110" pathLength="1" /></svg>
+          <article class="ticket"><span class="ticket__day">Fri</span><time>18:00</time><h3>Check-in &amp; tents</h3><p>Grab your badge and a sleeping bag.</p></article>
+          <article class="ticket"><span class="ticket__day">Fri</span><time>20:00</time><h3>Campfire kickoff</h3><p>Opening talk, team mixer, marshmallows.</p><span class="ticket__star">★ Don't miss</span></article>
+          <article class="ticket"><span class="ticket__day">Sat</span><time>09:00</time><h3>Hacking begins</h3><p>The trail is open. 36 hours on the clock.</p></article>
+          <article class="ticket"><span class="ticket__day">Sat</span><time>14:00</time><h3>Workshops</h3><p>AI agents, WebGL, hardware in the wild.</p></article>
+          <article class="ticket"><span class="ticket__day">Sat</span><time>23:00</time><h3>Stargazing break</h3><p>Telescopes on the ridge. Hot cocoa.</p><span class="ticket__star">★ Don't miss</span></article>
+          <article class="ticket"><span class="ticket__day">Sun</span><time>10:00</time><h3>Summit demos</h3><p>Three minutes. One working demo.</p></article>
+          <article class="ticket"><span class="ticket__day">Sun</span><time>15:00</time><h3>Awards</h3><p>Prizes, photos, the long way home.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACKS: spin the compass ============ -->
+    <section class="section tracks" id="tracks" data-bg="#0f1a2e" data-theme="dark">
+      <header class="section__head">
+        <p class="eyebrow">03 — Tracks</p>
+        <h2 class="h2" data-split-lines>Can't pick a trail? Spin the compass.</h2>
+      </header>
+      <div class="compass-wrap">
+        <div class="compass" data-wheel>
+          <svg class="compass__wheel" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+          <span class="compass__needle" aria-hidden="true"></span>
+          <button class="compass__btn" data-cursor="Spin">Spin</button>
+        </div>
+        <div class="track-card" aria-live="polite">
+          <p class="track-card__kicker">Your trail</p>
+          <h3 class="track-card__title">Press spin</h3>
+          <p class="track-card__text">Four trails, four prizes. Every project can enter one trail plus the grand summit prize.</p>
+          <ul class="track-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPONSORS: supply crates ============ -->
+    <section class="section sponsors" id="sponsors" data-bg="#fbf1dc">
+      <header class="section__head">
+        <p class="eyebrow">04 — Sponsors</p>
+        <h2 class="h2" data-split-lines>The people who carry the supplies.</h2>
+      </header>
+      <div class="crates">
+        <div class="crate crate--big" data-reveal-card>NORTHWIND</div>
+        <div class="crate crate--big" data-reveal-card>Peakline</div>
+        <div class="crate" data-reveal-card>ember.io</div>
+        <div class="crate" data-reveal-card>Switchback</div>
+        <div class="crate" data-reveal-card>CAIRN</div>
+        <div class="crate" data-reveal-card>trailhead</div>
+      </div>
+      <a href="mailto:sponsor@example.com" class="btn btn--wood" data-magnetic>Become a sponsor</a>
+    </section>
+
+    <!-- ============ FAQ: lanterns ============ -->
+    <section class="section faq" id="faq" data-bg="#1d2433" data-theme="dark">
+      <header class="section__head">
+        <p class="eyebrow">05 — FAQ</p>
+        <h2 class="h2" data-split-lines>Questions around the fire.</h2>
+      </header>
+      <div class="lanterns">
+        <details class="lantern"><summary><span class="lantern__icon"></span>Who can join?</summary><p>Any student or early-career builder aged 18+. Beginners welcome — we run a first-timer trail.</p></details>
+        <details class="lantern"><summary><span class="lantern__icon"></span>Does it cost anything?</summary><p>No. Food, lodging, tents and swag are free thanks to our sponsors.</p></details>
+        <details class="lantern"><summary><span class="lantern__icon"></span>Do I need a team?</summary><p>No. Come solo and find a team at the kickoff mixer, or bring up to three friends.</p></details>
+        <details class="lantern"><summary><span class="lantern__icon"></span>Is there Wi-Fi on a mountain?</summary><p>Yes — fiber to the lodge and a mesh network across the camp.</p></details>
+        <details class="lantern"><summary><span class="lantern__icon"></span>What should I bring?</summary><p>Laptop, charger, warm layers, toothbrush, curiosity.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER: night finale ============ -->
+  <footer class="finale" id="apply">
+    <div class="stars" data-stars="90" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="finale__content">
+      <p class="eyebrow">See you at the top</p>
+      <h2 class="finale__title" data-split-chars>Basecamp</h2>
+      <a href="#" class="btn btn--stamp btn--xl" data-magnetic data-cursor="Apply">Apply now</a>
+    </div>
+    <svg class="finale__ridge" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#16233b" d="M0 160 L160 90 L300 150 L470 40 L620 140 L780 70 L940 150 L1100 60 L1260 150 L1420 90 L1600 140 L1600 300 L0 300Z" />
+      <path fill="#0b1322" d="M0 230 C300 190 600 240 900 210 C1200 180 1400 230 1600 200 L1600 300 L0 300Z" />
+    </svg>
+    <div class="finale__bar">
+      <span>© 2027 Basecamp</span>
+      <nav aria-label="Footer"><a href="#">Code of conduct</a><a href="#">Instagram</a><a href="#">Discord</a><a href="mailto:hello@example.com">hello@example.com</a></nav>
+    </div>
+  </footer>
+
+  <!-- shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pine" viewBox="0 0 40 100"><path d="M20 0 L34 30 L27 30 L38 56 L29 56 L40 84 L23 84 L23 100 L17 100 L17 84 L0 84 L11 56 L2 56 L13 30 L6 30Z" /></symbol>
+    <symbol id="cloud-shape" viewBox="0 0 200 70"><path fill="#fff6e8" d="M20 60 C0 60 0 38 22 36 C20 18 46 10 60 24 C68 6 104 2 114 26 C126 14 152 18 152 36 C176 30 196 46 184 60Z" /></symbol>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
